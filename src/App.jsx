@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 // ---- Easy settings -------------------------------------------------------
 const PLAY_URL =
   "https://play.google.com/store/apps/details?id=com.workonlineextra.remotejobs";
-const REDIRECT_SECONDS = 100; // how long the page shows before redirecting
+const REDIRECT_SECONDS = 6; // how long the page shows before redirecting
 // --------------------------------------------------------------------------
 
 const steps = [
@@ -23,37 +23,11 @@ const features = [
 
 const work = ["Data entry", "App testing", "Image labelling", "Brand surveys", "Lifestyle surveys", "Entertainment surveys"];
 
-function RedirectBar({ left, paused, onStay }) {
+function RedirectBar() {
   return (
-    <div className="bar" role="status" aria-live="polite">
+    <div className="bar">
       <div className="bar-inner">
-        <span className="ring" aria-hidden="true">
-          <svg viewBox="0 0 36 36">
-            <circle className="ring-track" cx="18" cy="18" r="15" />
-            <circle
-              className="ring-fill"
-              cx="18"
-              cy="18"
-              r="15"
-              style={{
-                animationDuration: `${REDIRECT_SECONDS}s`,
-                animationPlayState: paused ? "paused" : "running",
-              }}
-            />
-          </svg>
-          <b>{paused ? "II" : left}</b>
-        </span>
-        <p className="bar-text">
-          {paused
-            ? "Redirect paused. Open Google Play when you're ready."
-            : `Taking you to Google Play in ${left}s…`}
-        </p>
-        <div className="bar-actions">
-          <a className="btn btn-sun" href={PLAY_URL}>Go now</a>
-          {!paused && (
-            <button className="btn btn-ghost" onClick={onStay}>Stay here</button>
-          )}
-        </div>
+        <a className="btn btn-sun" href={PLAY_URL}>Go to APP</a>
       </div>
     </div>
   );
@@ -97,22 +71,14 @@ function Phone() {
 }
 
 export default function App() {
-  const [left, setLeft] = useState(REDIRECT_SECONDS);
-  const [paused, setPaused] = useState(false);
-
   useEffect(() => {
-    if (paused) return;
-    const id = setInterval(() => setLeft((s) => (s > 0 ? s - 1 : 0)), 1000);
-    return () => clearInterval(id);
-  }, [paused]);
-
-  useEffect(() => {
-    if (left === 0 && !paused) window.location.replace(PLAY_URL);
-  }, [left, paused]);
+    const id = setTimeout(() => window.location.replace(PLAY_URL), REDIRECT_SECONDS * 1000);
+    return () => clearTimeout(id);
+  }, []);
 
   return (
     <>
-      <RedirectBar left={left} paused={paused} onStay={() => setPaused(true)} />
+      <RedirectBar />
 
       <header className="hero">
         <div className="wrap hero-grid">

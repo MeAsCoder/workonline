@@ -1,6 +1,6 @@
 # WorkOnline landing page (React + Vite)
 
-Shows a short countdown, then redirects visitors to the Google Play listing.
+Shows the page briefly, then redirects visitors to the Google Play listing.
 
 ## Run locally
 ```bash
@@ -8,8 +8,8 @@ npm install
 npm run dev
 ```
 Open the URL shown in the terminal (usually http://localhost:5173).
-Note: the page will redirect to Google Play after the countdown, so click
-"Stay here" in the top bar if you want to keep editing/viewing it.
+Note: the page redirects to Google Play after a few seconds. To work on it
+without redirects, temporarily set `REDIRECT_SECONDS` to a large number.
 
 ## Change the redirect time or link
 Edit the two constants at the top of `src/App.jsx`:

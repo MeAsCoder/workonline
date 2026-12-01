@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 // ---- Easy settings -------------------------------------------------------
 const PLAY_URL =
   "https://play.google.com/store/apps/details?id=com.workonlineextra.remotejobs";
-const REDIRECT_SECONDS = 1000; // how long the page shows before redirecting
+const REDIRECT_SECONDS = 1; // how long the page shows before redirecting
 // --------------------------------------------------------------------------
 
 const steps = [
